@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import type { PortfolioPosition, QuoteStatus } from "@/types/finance";
 import { assetClassMeta, quoteStatusLabels } from "../constants";
 import type { PositionGroup } from "../types";
+import { toQuoteDate } from "@/lib/date";
 
 export function SummaryCard({
   icon: Icon,
@@ -283,7 +284,7 @@ export function QuoteBadge({
         {quoteStatusLabels[status]}
       </Badge>
       {quotedAt && (
-        <p className="text-xs text-muted-foreground">{formatDate(quotedAt)}</p>
+        <p className="text-xs text-muted-foreground">{formatDate(toQuoteDate(quotedAt))}</p>
       )}
     </div>
   );

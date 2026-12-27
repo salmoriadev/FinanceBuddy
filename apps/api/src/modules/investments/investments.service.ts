@@ -11,6 +11,7 @@ import {
   assertResourceDeleted,
   assertResourceFound,
 } from "../../common/services/resource-assertions";
+import { parseCalendarDate } from "../../common/calendar-date";
 
 type InvestmentCreateData = {
   name: string;
@@ -37,7 +38,7 @@ type InvestmentUpdateData = {
 };
 
 const toOptionalDate = (value: string | null | undefined) =>
-  value ? new Date(value) : null;
+  value ? parseCalendarDate(value) : null;
 
 const toCreateInvestmentData = (dto: CreateInvestmentDto): InvestmentCreateData => ({
   name: dto.name,
