@@ -114,7 +114,11 @@ export function ChangePasswordDialog({
           ? String((error as { message?: string }).message || "")
           : "";
       if (message.toLowerCase().includes("current password")) {
-        toast.error(t("password.invalidCurrent"));
+        form.setError(
+          "currentPassword",
+          { message: t("password.invalidCurrent") },
+          { shouldFocus: true },
+        );
       } else {
         toast.error(t("password.updateError"));
       }

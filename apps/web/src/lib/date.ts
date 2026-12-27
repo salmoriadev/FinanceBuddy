@@ -3,6 +3,20 @@ import { format, isValid, parse, parseISO } from "date-fns";
 const BR_DATE_FORMAT = "dd/MM/yyyy";
 const BR_DATE_FORMAT_FLEX = "d/M/yyyy";
 
+/**
+ * Keeps only the calendar day of a DATE column, which the API serializes as
+ * midnight UTC. Reading that value as an instant would show the previous day in
+ * time zones behind UTC.
+ */
+export const toCalendarDate = (value: string) => value.slice(0, 10);
+
+/**
+ * Quotes hold either a real instant or, when valued for a given day, that day at
+ * midnight UTC. Only the latter is a calendar date.
+ */
+export const toQuoteDate = (value: string) =>
+  /T00:00:00(?:\.0+)?Z$/.test(value) ? toCalendarDate(value) : value;
+
 export const normalizeDateInput = (value: string) => {
   if (!value) return value;
   const trimmed = value.trim();

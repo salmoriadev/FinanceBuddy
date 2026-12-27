@@ -11,6 +11,7 @@ import { LookupQuoteQueryDto } from "./dto/lookup-quote-query.dto";
 import { SearchAssetsQueryDto } from "./dto/search-assets-query.dto";
 import { ManualQuoteProvider } from "./quote-providers";
 import { FixedIncomeValuationService } from "./fixed-income-valuation.service";
+import { parseCalendarDate } from "../../common/calendar-date";
 
 export const QUOTE_CACHE_TTL_MS = 15 * 60 * 1000;
 
@@ -186,7 +187,7 @@ export class AssetsService {
     const asset = await this.repository.findById(userId, assetId);
     assertResourceFound(asset, "Asset not found");
 
-    const quoteDate = query.date ? new Date(query.date) : new Date();
+    const quoteDate = query.date ? parseCalendarDate(query.date) : new Date();
     if (asset.class === "fixed_income") {
       try {
         const quote = await this.createFixedIncomeQuote(userId, asset, quoteDate);

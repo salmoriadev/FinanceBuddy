@@ -10,6 +10,7 @@ import {
   assertResourceDeleted,
   assertResourceFound,
 } from "../../common/services/resource-assertions";
+import { parseCalendarDate } from "../../common/calendar-date";
 
 type GoalCreateData = {
   name: string;
@@ -27,7 +28,7 @@ type GoalUpdateData = {
   color?: string;
 };
 
-const toGoalDate = (value?: string | null) => (value ? new Date(value) : null);
+const toGoalDate = (value?: string | null) => (value ? parseCalendarDate(value) : null);
 
 const toCreateGoalData = (dto: CreateGoalDto): GoalCreateData => ({
   name: dto.name,

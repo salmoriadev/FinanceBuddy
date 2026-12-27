@@ -239,7 +239,8 @@ export class AuthService {
         metadata: { reason: "invalid_current_password" },
         req,
       });
-      throw new UnauthorizedException("Current password is invalid");
+      // The session is valid: a 401 would make clients renew it and sign out.
+      throw new BadRequestException("Current password is invalid");
     }
     const passwordHash = await this.hashPassword(dto.newPassword);
     await this.repository.updatePassword(userId, passwordHash, "argon2id");

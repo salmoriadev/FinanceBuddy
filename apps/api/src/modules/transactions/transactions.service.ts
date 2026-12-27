@@ -19,6 +19,7 @@ import {
   encodeTransactionCursor,
 } from "./transactions-pagination";
 import { ImportTransactionsDto } from "./dto/import-transactions.dto";
+import { parseCalendarDate } from "../../common/calendar-date";
 
 type TransactionCreateData = {
   description: string;
@@ -43,7 +44,7 @@ const toCreateTransactionData = (dto: CreateTransactionDto): TransactionCreateDa
   amount: dto.amount,
   type: dto.type,
   categoryId: dto.categoryId ?? null,
-  date: new Date(dto.date),
+  date: parseCalendarDate(dto.date),
   isRecurring: dto.isRecurring ?? false,
 });
 
@@ -53,7 +54,7 @@ const toUpdateTransactionData = (dto: UpdateTransactionDto): TransactionUpdateDa
   if (dto.amount !== undefined) data.amount = dto.amount;
   if (dto.type !== undefined) data.type = dto.type;
   if (dto.categoryId !== undefined) data.categoryId = dto.categoryId;
-  if (dto.date !== undefined) data.date = new Date(dto.date);
+  if (dto.date !== undefined) data.date = parseCalendarDate(dto.date);
   if (dto.isRecurring !== undefined) data.isRecurring = dto.isRecurring;
   return data;
 };
@@ -122,7 +123,7 @@ export class TransactionsService {
         amount: transaction.amount,
         type: transaction.type,
         categoryId: transaction.categoryId ?? null,
-        date: new Date(transaction.date),
+        date: parseCalendarDate(transaction.date),
       })),
     );
   }

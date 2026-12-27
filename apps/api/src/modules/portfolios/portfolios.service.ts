@@ -29,6 +29,7 @@ import {
   PortfolioAssetDefinitionConflictError,
   PortfoliosRepository,
 } from "./portfolios.repository";
+import { parseCalendarDate } from "../../common/calendar-date";
 
 const ZERO = new Prisma.Decimal(0);
 
@@ -36,8 +37,6 @@ const toDecimalOrNull = (value?: string | null) =>
   value === undefined || value === null ? null : new Prisma.Decimal(value);
 
 const asNumber = (value: Prisma.Decimal) => Number(value.toFixed(8));
-
-const parseDateOnly = (value: string) => new Date(`${value}T00:00:00.000Z`);
 
 const parseMonth = (month: string) => {
   const [year, monthNumber] = month.split("-").map(Number);
@@ -162,7 +161,7 @@ export class PortfoliosService {
     const effectiveAsset = asset ?? normalizedDraft;
     if (!effectiveAsset) throw new BadRequestException("Asset is required");
 
-    const occurredAt = parseDateOnly(dto.occurredAt);
+    const occurredAt = parseCalendarDate(dto.occurredAt);
 
     let quantity = toDecimalOrNull(dto.quantity);
     let unitPrice = toDecimalOrNull(dto.unitPrice);
@@ -479,8 +478,8 @@ export class PortfoliosService {
       assetId: dto.assetId,
       source,
       status: dto.status ?? "announced",
-      exDate: dto.exDate ? parseDateOnly(dto.exDate) : null,
-      paymentDate: parseDateOnly(dto.paymentDate),
+      exDate: dto.exDate ? parseCalendarDate(dto.exDate) : null,
+      paymentDate: parseCalendarDate(dto.paymentDate),
       amountPerShare,
       currency: normalizeAssetCurrency(dto.currency ?? asset.currency),
       notes: dto.notes?.trim() || null,
@@ -495,8 +494,8 @@ export class PortfoliosService {
       taxes,
       totalAmount,
       currency: normalizeAssetCurrency(dto.currency ?? asset.currency),
-      exDate: dto.exDate ? parseDateOnly(dto.exDate) : null,
-      paymentDate: parseDateOnly(dto.paymentDate),
+      exDate: dto.exDate ? parseCalendarDate(dto.exDate) : null,
+      paymentDate: parseCalendarDate(dto.paymentDate),
       notes: dto.notes?.trim() || null,
       source,
     });
@@ -535,7 +534,7 @@ export class PortfoliosService {
 
         const totalAmount = decimal(grossAmount).minus(taxes);
         const receivedAt = dto.receivedAt
-          ? parseDateOnly(dto.receivedAt)
+          ? parseCalendarDate(dto.receivedAt)
           : pendingReceipt.paymentDate;
         const notes = dto.notes?.trim() || pendingReceipt.notes;
 

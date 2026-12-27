@@ -16,6 +16,10 @@ import {
   Transaction,
   TransactionType,
 } from "@/types/finance";
+import { toCalendarDate } from "@/lib/date";
+
+const toNullableCalendarDate = (value: string | null) =>
+  value ? toCalendarDate(value) : null;
 
 export type ApiCategory = {
   id: string;
@@ -183,7 +187,7 @@ export const mapTransaction = (api: ApiTransaction): Transaction => ({
   description: api.description,
   amount: Number(api.amount),
   type: api.type,
-  date: api.date,
+  date: toCalendarDate(api.date),
   is_recurring: api.isRecurring,
   created_at: api.createdAt,
   category: api.category ? mapCategory(api.category) : undefined,
@@ -206,7 +210,7 @@ export const mapGoal = (api: ApiSavingsGoal): SavingsGoal => ({
   name: api.name,
   target_amount: Number(api.targetAmount),
   current_amount: Number(api.currentAmount),
-  target_date: api.targetDate,
+  target_date: toNullableCalendarDate(api.targetDate),
   color: api.color,
   created_at: api.createdAt,
 });
@@ -226,7 +230,7 @@ export const mapInvestment = (api: ApiInvestment): Investment => ({
   quote_provider: api.quoteProvider,
   quote_currency: api.quoteCurrency,
   quote_updated_at: api.quoteUpdatedAt,
-  start_date: api.startDate,
+  start_date: toNullableCalendarDate(api.startDate),
   notes: api.notes,
   created_at: api.createdAt,
 });
@@ -256,7 +260,7 @@ export const mapAsset = (api: ApiAsset): Asset => ({
   fixed_income_indexer: api.fixedIncomeIndexer,
   fixed_income_rate:
     api.fixedIncomeRate === null ? null : Number(api.fixedIncomeRate),
-  fixed_income_base_date: api.fixedIncomeBaseDate,
+  fixed_income_base_date: toNullableCalendarDate(api.fixedIncomeBaseDate),
   source: api.source,
   source_type: api.sourceType,
   status: api.status,
@@ -306,9 +310,9 @@ export const mapPortfolioDividendReceipt = (
   taxes: Number(api.taxes),
   total_amount: api.totalAmount === null ? null : Number(api.totalAmount),
   currency: api.currency,
-  ex_date: api.exDate,
-  payment_date: api.paymentDate,
-  received_at: api.receivedAt,
+  ex_date: toNullableCalendarDate(api.exDate),
+  payment_date: toCalendarDate(api.paymentDate),
+  received_at: toNullableCalendarDate(api.receivedAt),
   transaction_id: api.transactionId,
   notes: api.notes,
   source: api.source,

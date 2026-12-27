@@ -48,6 +48,7 @@ import {
   toAssetClass,
   toPersistedAssetClass,
 } from "../utils";
+import { toQuoteDate } from "@/lib/date";
 
 function SearchResultsPanel({
   query,
@@ -984,7 +985,7 @@ export function CalculationDialog({
               </p>
               {position.audit.quotedAt && (
                 <p className="text-muted-foreground">
-                  Horário: {formatDate(position.audit.quotedAt)}
+                  Horário: {formatDate(toQuoteDate(position.audit.quotedAt))}
                 </p>
               )}
             </div>
